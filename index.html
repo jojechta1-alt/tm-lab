@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIS Laboratorio Clínico</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{font-family:'IBM Plex Sans',sans-serif;background:#f3f6f8}
+header{background:#143d59;color:#fff;border-bottom:6px solid #7b5ea7}
+.tubo{border-left:10px solid #adb5bd}.Sangre{border-color:#7b5ea7}.Suero{border-color:#c0392b}.Orina{border-color:#e0b100}
+@media print{header,form,.btn{display:none!important}}
+</style>
+</head>
+<body>
+<header class="py-3"><div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <h1 class="h4 m-0">Laboratorio Clínico</h1>
+  <div><button class="btn btn-outline-light btn-sm" data-ver="portal">Mis resultados</button>
+  <button class="btn btn-outline-light btn-sm" data-ver="login">Personal</button>
+  <button class="btn btn-light btn-sm d-none" id="salir">Cerrar sesión</button></div>
+</div></header>
+<main class="container py-4">
+  <div id="aviso" class="alert d-none" role="alert"></div>
+
+  <section id="portal">
+    <h2 class="h5">Consulta tus resultados</h2>
+    <form id="fPortal" class="row g-2 mb-3">
+      <div class="col-md-3"><input name="codigo" class="form-control" placeholder="Código de orden" required></div>
+      <div class="col-md-3"><input name="dni" class="form-control" placeholder="DNI" required></div>
+      <div class="col-md-3"><input name="clave" class="form-control" placeholder="Clave de acceso" required></div>
+      <div class="col-md-3"><button class="btn btn-primary w-100">Ver resultados</button></div>
+    </form>
+    <div id="informe"></div>
+  </section>
+
+  <section id="login" class="d-none">
+    <form id="fLogin" class="mx-auto" style="max-width:340px">
+      <input name="email" type="email" class="form-control mb-2" placeholder="Correo" required>
+      <input name="password" type="password" class="form-control mb-2" placeholder="Contraseña" required>
+      <button class="btn btn-primary w-100">Ingresar</button>
+    </form>
+  </section>
+
+  <section id="panel" class="d-none">
+    <p id="quien" class="text-secondary"></p>
+    <details id="nueva" class="bg-white border rounded p-3 mb-3"><summary class="fw-semibold">Registrar orden médica</summary>
+      <form id="fOrden" class="row g-2 mt-1">
+        <div class="col-md-2"><input name="dni" class="form-control" placeholder="DNI" pattern="[0-9]{8}" required></div>
+        <div class="col-md-4"><input name="nombre" class="form-control" placeholder="Paciente" required></div>
+        <div class="col-md-3"><input name="nacimiento" type="date" class="form-control" aria-label="Fecha de nacimiento" required></div>
+        <div class="col-md-3"><select name="sexo" class="form-select" aria-label="Sexo"><option>F</option><option>M</option></select></div>
+        <div class="col-12"><input name="medico" class="form-control" placeholder="Médico solicitante" required></div>
+        <div class="col-12" id="listaExamenes"></div>
+        <div class="col-12"><button class="btn btn-primary">Registrar orden</button></div>
+      </form>
+    </details>
+    <div class="row g-2 mb-3">
+      <div class="col-md-8"><input id="buscar" class="form-control" placeholder="Buscar por código, DNI o paciente"></div>
+      <div class="col-md-4"><select id="filtro" class="form-select" aria-label="Estado"><option value="">Todos los estados</option>
+        <option>registrada</option><option>muestra_tomada</option><option>en_proceso</option><option>por_validar</option><option>validada</option><option>entregada</option></select></div>
+    </div>
+    <div id="ordenes"></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
